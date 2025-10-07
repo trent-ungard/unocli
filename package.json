@@ -1,0 +1,54 @@
+{
+  "name": "unocli",
+  "version": "0.1.0",
+  "description": "Unosquare company CLI tool for development utilities",
+  "main": "dist/index.js",
+  "bin": {
+    "uno": "./bin/run.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "lint": "eslint src --ext .ts",
+    "prepack": "npm run build"
+  },
+  "keywords": ["cli", "unosquare", "opentelemetry", "claude-code"],
+  "author": "Unosquare",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@oclif/core": "^4.5.4",
+    "@oclif/plugin-help": "^6.2.33",
+    "@oclif/plugin-plugins": "^5.4.49"
+  },
+  "devDependencies": {
+    "@oclif/test": "^4.1.14",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.7.0",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.4",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  },
+  "oclif": {
+    "bin": "uno",
+    "dirname": "uno",
+    "commands": "./dist/commands",
+    "plugins": [
+      "@oclif/plugin-help"
+    ],
+    "topicSeparator": " ",
+    "topics": {
+      "auth": {
+        "description": "Authentication commands"
+      },
+      "claudetel": {
+        "description": "Claude Code telemetry configuration"
+      }
+    }
+  }
+}
