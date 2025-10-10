@@ -1,5 +1,5 @@
 {
-  "name": "unocli",
+  "name": "@trent-ungard-unosquare/unocli",
   "version": "0.0.1",
   "description": "Unosquare company CLI tool for development utilities",
   "main": "dist/index.js",
