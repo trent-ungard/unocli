@@ -31,7 +31,7 @@ jobs:
         run: npm ci
         
       - name: Run tests
-        run: echo "Tests temporarily disabled - will fix in separate branch"
+        run: npm test
         
       - name: Build
         run: npm run build
