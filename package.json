@@ -1,6 +1,6 @@
 {
   "name": "unocli",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "description": "Unosquare company CLI tool for development utilities",
   "main": "dist/index.js",
   "bin": {
@@ -12,11 +12,27 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "lint": "eslint src --ext .ts",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run build && npm test",
+    "release": "semantic-release",
+    "release:dry": "semantic-release --dry-run"
   },
-  "keywords": ["cli", "unosquare", "opentelemetry", "claude-code"],
+  "keywords": [
+    "cli",
+    "unosquare",
+    "opentelemetry",
+    "claude-code"
+  ],
   "author": "Unosquare",
   "license": "MIT",
+  "homepage": "https://github.com/trent-ungard/unocli#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trent-ungard/unocli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/trent-ungard/unocli/issues"
+  },
   "engines": {
     "node": ">=20.0.0"
   },
@@ -27,9 +43,14 @@
   },
   "devDependencies": {
     "@oclif/test": "^4.1.14",
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/git": "^10.0.1",
+    "@semantic-release/github": "^11.0.6",
     "@types/jest": "^30.0.0",
     "@types/node": "^24.7.0",
+    "conventional-changelog-conventionalcommits": "^9.1.0",
     "jest": "^30.2.0",
+    "semantic-release": "^24.2.9",
     "ts-jest": "^29.4.4",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3"

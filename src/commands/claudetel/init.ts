@@ -1,5 +1,5 @@
 import { Command, Flags } from '@oclif/core';
-import { ConfigManager } from '../../lib/config-manager.js';
+import { ConfigManager } from '../../lib/config-manager';
 
 export default class ClaudetelInit extends Command {
   static description = 'Initialize Claude Code OpenTelemetry configuration';
