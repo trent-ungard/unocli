@@ -253,4 +253,4 @@ MIT © Unosquare
 
 ## Related Projects
 
-- [claude-code-telemetry-installer](../claude-code-telemetry-installer) - Bash script prototypes that inspired this CLI
+- [claude-code-telemetry-installer](../claude-code-telemetry-installer) - Bash script prototypes that inspired this CLI# Testing chore commits
