@@ -46,7 +46,25 @@ jobs:
         with:
           fetch-depth: 0
           
+      - name: Check if commit should trigger release
+        id: check_commit
+        run: |
+          # Get the latest commit message
+          COMMIT_MSG=$(git log -1 --pretty=%s)
+          echo "Latest commit: $COMMIT_MSG"
+          
+          # Check if commit type should trigger a release
+          # Supports: feat:, fix:, perf:, feat(scope):, feat!, feat(scope)!, and BREAKING CHANGE
+          if [[ "$COMMIT_MSG" =~ ^feat ]] || [[ "$COMMIT_MSG" =~ ^fix ]] || [[ "$COMMIT_MSG" =~ ^perf ]] || [[ "$COMMIT_MSG" =~ "BREAKING CHANGE" ]]; then
+            echo "should_release=true" >> $GITHUB_OUTPUT
+            echo "✅ Commit should trigger a release"
+          else
+            echo "should_release=false" >> $GITHUB_OUTPUT
+            echo "⏭️  Commit should not trigger a release (chore, docs, style, refactor, test, etc.)"
+          fi
+          
       - name: Setup Node.js
+        if: steps.check_commit.outputs.should_release == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -54,12 +72,15 @@ jobs:
           registry-url: https://registry.npmjs.org/
           
       - name: Install dependencies
+        if: steps.check_commit.outputs.should_release == 'true'
         run: npm ci
         
       - name: Build
+        if: steps.check_commit.outputs.should_release == 'true'
         run: npm run build
         
       - name: Release
+        if: steps.check_commit.outputs.should_release == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
